@@ -32,16 +32,18 @@ class MainActivity : AppCompatActivity() {
         spnOptions.adapter = ArrayAdapter<MealType>(this,
             android.R.layout.simple_list_item_1,
             MealType.entries)//or MealType.values()
+        tvOutput.visibility = TextView.INVISIBLE
         //on click listeners
         btnReset.setOnClickListener {
             output = "Your meal will be displayed here"
             tvOutput.text = output
             spnOptions.setSelection(0)
+            tvOutput.visibility = TextView.INVISIBLE
         }
         btnConfirm.setOnClickListener {
             option = spnOptions.selectedItem.toString()
             when(option) {
-                MealType.Breakfast.toString() -> output = "You'll be having toast and eggs"
+                MealType.Breakfast.toString() -> output = "You'll be having beans and toast"
                 MealType.Brunch.toString() -> output = "You'll be having a sandwich"
                 MealType.Lunch.toString() -> output = "You'll be having a chicken salad"
                 MealType.Snack.toString() -> output = "You'll be having Lays chips"
@@ -52,10 +54,12 @@ class MainActivity : AppCompatActivity() {
                 else -> output = "You have made an invalid selection"
             }
             tvOutput.text = output
+
+            tvOutput.visibility = TextView.VISIBLE
         }
     }
 }//MainActivity class bracket
-enum class MealType{
+enum class MealType {
     Options,
     Breakfast,
     Brunch,
